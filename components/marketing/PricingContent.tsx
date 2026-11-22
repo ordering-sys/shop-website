@@ -17,7 +17,7 @@ export function PricingContent({ pricing, embedded = false }: { pricing: PublicP
   const GroupTitle = embedded ? 'h3' : 'h2'
   const OfferTitle = embedded ? 'h4' : 'h3'
   const groups = [
-    { type: 'system' as const, title: km ? 'ប្រព័ន្ធសម្រាប់ហាងរបស់អ្នក' : 'Your shop’s foundation', description: km ? 'ជ្រើសរើសការសាងសង់ប្រព័ន្ធបង់ម្តង ឬគម្រោងបន្តដែលមាន។' : 'A one-time system build, or a recurring plan where available. Choose what fits your shop.' },
+    { type: 'system' as const, title: km ? 'ប្រព័ន្ធសម្រាប់ហាងរបស់អ្នក' : 'Your shop’s foundation', description: km ? 'ប្រព័ន្ធពេញលេញសម្រាប់ហាងរបស់អ្នក ដោយបង់ប្រចាំខែ។' : 'The complete system for your shop, paid monthly. Choose the plan that fits.' },
     { type: 'addon' as const, title: km ? 'ជំនួយនៅពេលអ្នកត្រូវការ' : 'A little extra care', description: km ? 'សេវាថែទាំ និងជំនួយបន្ថែម ដែលអ្នកអាចជ្រើសរើសតាមតម្រូវការ។' : 'Optional maintenance and support, with a clear price and payment frequency for each service.' },
   ]
   const options = [
@@ -37,10 +37,10 @@ export function PricingContent({ pricing, embedded = false }: { pricing: PublicP
       {visibleGroups.map(group => <section key={group.type} className="ms-offer-group" aria-label={group.title}><div className="ms-offer-group-heading"><div><GroupTitle>{group.title}</GroupTitle><p>{group.description}</p></div><span className="ms-group-icon" aria-hidden="true">{group.type === 'system' ? <Store size={21} /> : <Plus size={21} />}</span></div><div className="ms-plans-grid">
         {pricing.plans.filter(plan => plan.offeringType === group.type).map(plan => {
           const isOpen = expanded.includes(plan.id)
-          const featured = plan.offeringType === 'system' && plan.billingInterval === 'one_time'
+          const featured = plan.offeringType === 'system' && plan.billingInterval === 'monthly'
           const features = isOpen ? plan.features : plan.features.slice(0, 4)
           return <article key={plan.id} className={`ms-plan-card ${featured ? 'ms-plan-build' : ''} ${plan.offeringType === 'addon' ? 'ms-plan-addon' : ''}`}>
-            <p className="ms-plan-kind">{plan.offeringType === 'addon' ? (km ? 'ជ្រើសរើសសេវាបន្ថែម' : 'Optional add-on') : featured ? (km ? 'សាងសង់ម្តង សម្រាប់ហាងរបស់អ្នក' : 'Built once. Made for your shop.') : (km ? 'គម្រោងបន្ត' : 'Recurring system plan')}</p>
+            <p className="ms-plan-kind">{plan.offeringType === 'addon' ? (km ? 'ជ្រើសរើសសេវាបន្ថែម' : 'Optional add-on') : featured ? (km ? 'គម្រោងប្រចាំខែ សម្រាប់ហាងរបស់អ្នក' : 'Monthly plan. Made for your shop.') : (km ? 'គម្រោងប្រព័ន្ធ' : 'System plan')}</p>
             <OfferTitle>{plan.name}</OfferTitle>
             <div className="ms-plan-price"><span>${plan.price.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(plan.price) ? 0 : 2, maximumFractionDigits: 2 })}</span><span>USD {paymentLabel(plan.billingInterval, lang)}</span></div>
             <p className="ms-plan-price-note">{plan.billingInterval === 'one_time' ? (km ? 'តម្លៃបង់ម្តងសម្រាប់វិសាលភាពដែលបានរាយ' : 'One payment for the scope listed below.') : (km ? 'តម្លៃសម្រាប់រយៈពេលនីមួយៗដែលបានបង្ហាញ' : 'Price per payment period shown above.')}</p>

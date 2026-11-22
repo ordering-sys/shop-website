@@ -45,6 +45,10 @@ Sign in as `super_admin`:
 3. Save drafts as `archived`. Set a plan to `active` to publish it. Existing active
    plans are also published when this feature is deployed. Archiving hides a plan
    from pricing but does not cancel existing subscriptions.
+   To remove a plan permanently, apply `admin-dashboard/database/PLAN-DELETE-SETUP.sql`
+   once, then use **Delete plan** on the plan's card and give a reason. Plans with any
+   subscription record (current or past) cannot be deleted; archive them instead.
+   Each deletion is saved in the audit log with a copy of the deleted plan.
 4. Open the **View public plans** link. Check prices, allowances, features, and the
    selected plan in the email draft. Reload after changes: the website fetches
    current data for every pricing page request, with no shared cache required.
@@ -73,8 +77,26 @@ There are no seeded prices or automatically published sample plans.
    payments, or cancellation. Create a new offer to change the payment frequency
    or type of a plan that already has subscription records.
 
+## Plan enforcement
+
+Apply `admin-dashboard/database/PLAN-ENFORCEMENT-SETUP.sql` **before** deploying
+app code that includes plan enforcement. Without its `platform_restaurant_plan`
+function the apps cannot verify subscriptions, and every shop is locked (fail closed).
+
+- **Table and staff allowances** are enforced when a shop admin adds a table or a
+  staff account. Active tables count; enabled accounts count, including the owner's
+  admin account. Accounts the platform owner creates in `/platform` are not limited.
+  A downgraded shop keeps its existing tables and staff but cannot add more.
+- **Expiry:** a `trial` or `active` subscription keeps the shop open until 3 days
+  after `period_end` (grace period). After that the admin dashboard shows a
+  "subscription ended" page, and table QR codes stop accepting orders. No data is
+  deleted. Extending `period_end` reopens everything immediately.
+- **Warnings:** shop admins see a banner 7 days before `period_end`, and a red
+  banner during the grace period.
+- The standalone kitchen app does not check subscriptions yet.
+
 This feature does not charge payments, create a subscription from a public click,
-automatically expire access, enforce limits, or activate a restaurant workspace.
+send renewal reminders, or activate a restaurant workspace.
 Default trial days in settings are not automatically applied by the manual form.
 The legacy `monthly_price` column is maintained as a monthly equivalent for
 recurring system plans (annual price divided by 12). One-time builds and add-ons
