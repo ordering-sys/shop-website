@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { connection } from 'next/server'
-import { getPublicPricing } from '@/lib/public-pricing'
+import { getCachedPublicPricing } from '@/lib/public-pricing-cached'
 import { PricingContent } from '@/components/marketing/PricingContent'
 
 export const metadata: Metadata = {
@@ -11,6 +11,6 @@ export const metadata: Metadata = {
 export default async function PricingPage() {
   // Read at request time so saves in the separate admin app need no shared cache invalidation.
   await connection()
-  const pricing = await getPublicPricing()
+  const pricing = await getCachedPublicPricing()
   return <PricingContent pricing={pricing} />
 }

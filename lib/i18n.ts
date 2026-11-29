@@ -9,7 +9,7 @@ const strings = {
   navContact:     { en: 'Contact',        km: 'ទំនាក់ទំនង' },
   navPricing:     { en: 'Plans',          km: 'គម្រោង' },
   navOrderNow:    { en: 'Order Now',      km: 'កុម្ម៉ង់ឥឡូវ' },
-  cafeName:       { en: 'Table ordering', km: 'កុម្ម៉ង់តាម QR' },
+  cafeName:       { en: 'Bok Tou', km: 'Bok Tou' },
   cafeTagline:    { en: 'Coffee · Food · Good Times', km: 'កាហ្វេ · អាហារ · ពេលវេលាល្អ' },
 
   /* ── Hero ── */

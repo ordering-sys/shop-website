@@ -1466,3 +1466,39 @@ html.no-transition *::before, html.no-transition *::after { transition: none !im
   .ms3-chip-ready { top: 14%; }
   .ms3-scroll-cue { opacity: calc(1 - var(--pe) * 3); }
 }
+
+/* Bok Tou wordmark (concept C): QR finder squares as the two "o"s */
+.bt-logo { display: inline-flex; align-items: center; font-family: var(--font-space-grotesk), 'Inter', system-ui, sans-serif; font-weight: 700; letter-spacing: -.04em; line-height: 1; white-space: nowrap; }
+.bt-logo-eye { width: .66em; height: .66em; margin: .08em .02em 0; flex-shrink: 0; }
+.bt-logo-space { width: .28em; }
+.ms-brand .bt-logo { font-size: 1.35em; }
+.ms-loader-name .bt-logo { font-size: 1.5em; }
+
+/* Legal pages: /privacy and /terms */
+.ms-legal-heading > p:not(.ms-eyebrow) { max-width: 600px; margin: 18px auto 0; color: var(--ms-muted); font-size: 15px; line-height: 1.8; }
+.ms-legal-heading .ms-legal-updated { margin-top: 12px; font-size: 13px; }
+.ms-legal-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; max-width: 1000px; margin: 40px auto 0; }
+.ms-legal-toc { padding: 20px 22px; border: 1px solid var(--ms-line); border-radius: 18px; background: var(--ms-surface); }
+.ms-legal-toc > p { margin: 0 0 10px; color: var(--ms-muted); font-size: 12px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; }
+.ms-legal-toc ol { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.ms-legal-toc a { display: flex; align-items: center; min-height: 44px; padding: 4px 8px; border-radius: 10px; color: var(--ms-text); font-size: 14px; text-decoration: none; }
+.ms-legal-toc a:hover { background: color-mix(in srgb, var(--primary) 14%, transparent); }
+.ms-legal-toc a:focus-visible, .ms-legal-contact a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.ms-legal-body { display: grid; gap: 36px; min-width: 0; }
+.ms-legal-body section { scroll-margin-top: 110px; }
+.ms-legal-body h2 { display: flex; align-items: baseline; gap: 12px; margin: 0 0 12px; font-size: clamp(20px, 2.2vw, 24px); font-weight: 600; letter-spacing: -.03em; line-height: 1.35; }
+.ms-legal-body h2 > span { color: var(--primary-dark); font-size: .7em; font-variant-numeric: tabular-nums; }
+.ms-legal-body p, .ms-legal-body li { color: var(--ms-muted); font-size: 15px; line-height: 1.85; }
+.ms-legal-body p { margin: 0 0 12px; }
+.ms-legal-body ul { display: grid; gap: 6px; margin: 0; padding-left: 20px; }
+.ms-legal-body li::marker { color: var(--primary); }
+.ms-legal-contact { padding: 22px 24px; border-radius: 18px; background: color-mix(in srgb, var(--primary) 12%, transparent); }
+.ms-legal-contact p { margin: 0; color: var(--ms-text); }
+.ms-legal-contact p + p { margin-top: 8px; }
+.ms-legal-contact a { color: inherit; font-weight: 600; text-decoration-color: var(--primary); text-underline-offset: 3px; }
+:lang(km) .ms-legal-body p, :lang(km) .ms-legal-body li { line-height: 2; }
+:lang(km) .ms-legal-body h2 { line-height: 1.7; }
+@media (min-width: 900px) {
+  .ms-legal-layout { grid-template-columns: 260px minmax(0, 1fr); gap: 56px; }
+  .ms-legal-toc { position: sticky; top: 100px; align-self: start; }
+}

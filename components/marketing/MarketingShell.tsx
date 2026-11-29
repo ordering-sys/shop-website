@@ -4,9 +4,11 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from 'react'
 import { flushSync } from 'react-dom'
-import { ArrowUpRight, Menu, Moon, QrCode, Sprout, Sun, X } from 'lucide-react'
+import { ArrowUpRight, Menu, Moon, Sprout, Sun, X } from 'lucide-react'
 import { LanguageDropdown } from '@/components/ui/LanguageDropdown'
 import { MarketingMotion } from '@/components/marketing/MarketingMotion'
+import { BokTouLogo } from '@/components/marketing/BokTouLogo'
+import { legalNav } from '@/lib/legal-content'
 import { useTheme } from '@/lib/theme-context'
 
 export function MarketingShell({ children }: { children: ReactNode }) {
@@ -74,7 +76,7 @@ export function MarketingShell({ children }: { children: ReactNode }) {
     <a href="#service-content" className="ms-skip">{km ? 'ទៅកាន់មាតិកា' : 'Skip to content'}</a>
     <header className="ms-header">
       <div className="ms-container ms-header-inner">
-        <Link href="/" onClick={() => setMenuOpen(false)} className="ms-brand" aria-label={km ? 'កុម្ម៉ង់តាម QR ទំព័រដើម' : 'Table ordering home'}><span className="ms-brand-mark"><QrCode size={25} strokeWidth={1.8} aria-hidden="true" /></span><span>{km ? 'កុម្ម៉ង់តាម QR' : 'table ordering'}<small>{km ? 'សម្រាប់ហាងតូចរបស់អ្នក' : 'a little more connected'}</small></span></Link>
+        <Link href="/" onClick={() => setMenuOpen(false)} className="ms-brand" aria-label={km ? 'Bok Tou ទំព័រដើម' : 'Bok Tou home'}><span><BokTouLogo /><small>{km ? 'សម្រាប់ហាងតូចរបស់អ្នក' : 'a little more connected'}</small></span></Link>
         <nav className="ms-desktop-nav" aria-label={km ? 'រុករកសេវាកម្ម' : 'Service navigation'}>{links.map(link => <Link key={link.id} href={`/#${link.id}`} scroll={pathname !== '/'} aria-current={pathname === '/' && activeSection === link.id ? 'location' : undefined}>{link.label}</Link>)}</nav>
         <div className="ms-header-actions">
           <LanguageDropdown />
@@ -90,6 +92,6 @@ export function MarketingShell({ children }: { children: ReactNode }) {
       <div className="ms-scroll-progress" aria-hidden="true" />
     </header>
     <div id="service-content" tabIndex={-1}>{children}</div>
-    <footer className="ms-footer"><div className="ms-container"><div className="ms-footer-top"><div><Link href="/" className="ms-brand"><span className="ms-brand-mark"><QrCode size={24} aria-hidden="true" /></span><span>{km ? 'កុម្ម៉ង់តាម QR' : 'table ordering'}</span></Link><p>{km ? 'រៀបចំការកុម្ម៉ង់ឱ្យងាយស្រួល សម្រាប់ហាងតូចៗនៅកម្ពុជា។' : 'A simpler ordering day for small shops in Cambodia.'}</p></div><nav aria-label={km ? 'តំណបន្ថែម' : 'Footer navigation'}><Link href="/#benefits" scroll={pathname !== '/'}>{km ? 'អត្ថប្រយោជន៍' : 'The benefits'}</Link><Link href="/pricing">{km ? 'គម្រោងទាំងអស់' : 'All plans & services'}</Link><Link href="/#contact" scroll={pathname !== '/'}>{km ? 'ទាក់ទងយើង' : 'Get in touch'}</Link></nav></div><p className="ms3-footer-word" aria-hidden="true" data-reveal><span>{km ? 'កុម្ម៉ង់តាម QR' : 'table ordering'}</span></p><div className="ms-footer-bottom"><span><Sprout size={15} aria-hidden="true" />{km ? 'បង្កើតសម្រាប់ការចាប់ផ្តើមតូចៗ' : 'Made for small beginnings.'}</span><span>{km ? 'ម៉ឺនុយ · ការកុម្ម៉ង់ · ផ្ទះបាយ' : 'Your menu. Your team. Connected.'}</span></div></div></footer>
+    <footer className="ms-footer"><div className="ms-container"><div className="ms-footer-top"><div><Link href="/" className="ms-brand"><BokTouLogo /></Link><p>{km ? 'រៀបចំការកុម្ម៉ង់ឱ្យងាយស្រួល សម្រាប់ហាងតូចៗនៅកម្ពុជា។' : 'A simpler ordering day for small shops in Cambodia.'}</p></div><nav aria-label={km ? 'តំណបន្ថែម' : 'Footer navigation'}><Link href="/#benefits" scroll={pathname !== '/'}>{km ? 'អត្ថប្រយោជន៍' : 'The benefits'}</Link><Link href="/pricing">{km ? 'គម្រោងទាំងអស់' : 'All plans & services'}</Link><Link href="/#contact" scroll={pathname !== '/'}>{km ? 'ទាក់ទងយើង' : 'Get in touch'}</Link><Link href="/privacy">{legalNav.privacy[km ? 'km' : 'en']}</Link><Link href="/terms">{legalNav.terms[km ? 'km' : 'en']}</Link></nav></div><p className="ms3-footer-word" aria-hidden="true" data-reveal><span>Bok Tou</span></p><div className="ms-footer-bottom"><span><Sprout size={15} aria-hidden="true" />{km ? 'បង្កើតសម្រាប់ការចាប់ផ្តើមតូចៗ' : 'Made for small beginnings.'}</span><span>{km ? 'ម៉ឺនុយ · ការកុម្ម៉ង់ · ផ្ទះបាយ' : 'Your menu. Your team. Connected.'}</span></div></div></footer>
   </div>
 }

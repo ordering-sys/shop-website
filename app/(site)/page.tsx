@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
-import { getPublicPricing } from '@/lib/public-pricing'
+import { getCachedPublicPricing } from '@/lib/public-pricing-cached'
 import { ownerPageHref, type PublicSearchParams } from '@/lib/public-routes'
 import { ServiceProduct } from '@/components/marketing/ServiceProduct'
 import { PricingContent } from '@/components/marketing/PricingContent'
 import { ShopMovedNotice } from '@/components/marketing/ShopMovedNotice'
 
 export const metadata: Metadata = {
-  title: 'QR ordering for Shop',
+  title: 'Bok Tou — QR ordering for shops',
   description: 'A simple QR menu and ordering system for small cafés and restaurants. Explore the benefits, system builds, and optional maintenance and support plans.',
 }
 
@@ -18,7 +18,7 @@ export default async function ServicePage({ searchParams }: { searchParams: Prom
     if (destination) redirect(destination)
     return <ShopMovedNotice />
   }
-  const pricing = await getPublicPricing()
+  const pricing = await getCachedPublicPricing()
   return <ServiceProduct platformName={pricing.platformName} contactEmail={pricing.contactEmail}>
     <PricingContent pricing={pricing} embedded />
   </ServiceProduct>

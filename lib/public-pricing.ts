@@ -13,7 +13,7 @@ function toAccent(value: unknown): string {
 
 export async function getPublicPricing(): Promise<PublicPricing> {
   const result: PublicPricing = {
-    plans: [], unavailable: false, platformName: 'Table ordering',
+    plans: [], unavailable: false, platformName: 'Bok Tou',
     contactEmail: null, acceptingSubscriptions: false,
   }
   try {
