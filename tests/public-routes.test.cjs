@@ -52,7 +52,7 @@ test('homepage QR visits leave the service site before any public pricing read',
   try {
     const Page = load('app/(site)/page.tsx', {
       'next/navigation': { redirect: url => { throw new Error('REDIRECT ' + url) } },
-      '@/lib/public-pricing': { getPublicPricing: async () => { reads++; return { plans: [], platformName: 'Service', contactEmail: null } } },
+      '@/lib/public-pricing-cached': { getCachedPublicPricing: async () => { reads++; return { plans: [], platformName: 'Service', contactEmail: null } } },
       '@/lib/public-routes': routes,
       '@/components/marketing/ServiceProduct': { ServiceProduct: 'ServiceProduct' },
       '@/components/marketing/PricingContent': { PricingContent: 'PricingContent' },

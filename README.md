@@ -7,6 +7,7 @@ Shop-specific pages and ordering have moved to ../owner-public-website.
 
 - /: service overview, benefits, setup steps, live plans, optional add-ons, and enquiries.
 - /pricing: public plan catalog managed through the super admin dashboard.
+- /privacy and /terms: Privacy Policy and Terms & Conditions (bilingual copy in lib/legal-content.ts).
 - Old shop URLs: redirect-only compatibility routes to the configured owner website. No shop menu, cart, order submission, tracking actions, or private guest Wi-Fi code remains here.
 
 ## Local setup

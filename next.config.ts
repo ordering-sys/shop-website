@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
         { key: 'X-Content-Type-Options', value: 'nosniff' },
         { key: 'X-Frame-Options', value: 'DENY' },
         { key: 'Permissions-Policy', value: 'camera=(), microphone=()' },
+        // Browsers ignore HSTS over plain http, so this is harmless on localhost.
+        { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' },
+        // Content-Security-Policy is set per request (with a nonce) in proxy.ts.
       ],
     }]
   },

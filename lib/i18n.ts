@@ -9,7 +9,7 @@ const strings = {
   navContact:     { en: 'Contact',        km: 'ទំនាក់ទំនង' },
   navPricing:     { en: 'Plans',          km: 'គម្រោង' },
   navOrderNow:    { en: 'Order Now',      km: 'កុម្ម៉ង់ឥឡូវ' },
-  cafeName:       { en: 'Table ordering', km: 'កុម្ម៉ង់តាម QR' },
+  cafeName:       { en: 'Bok Tou', km: 'Bok Tou' },
   cafeTagline:    { en: 'Coffee · Food · Good Times', km: 'កាហ្វេ · អាហារ · ពេលវេលាល្អ' },
 
   /* ── Hero ── */
@@ -165,6 +165,8 @@ const strings = {
   unavailable:        { en: 'Not available',                   km: 'អស់ស្តុក' },
   tapForDetail:       { en: 'Tap for details',                 km: 'ចុចដើម្បីមើល' },
   inCartBadge:        { en: 'In cart',                         km: 'ក្នុងកន្ត្រក' },
+  planMostPopular:    { en: 'Most popular',                    km: 'ពេញនិយមបំផុត' },
+  planPremium:        { en: 'Premium',                         km: 'ពិសេស' },
 } satisfies Record<string, { en: string; km: string }>
 
 export type StringKey = keyof typeof strings
